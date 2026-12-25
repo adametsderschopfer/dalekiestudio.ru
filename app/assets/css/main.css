@@ -1,0 +1,194 @@
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400 900;
+  src: url('../fonts/golos-text-cyrillic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400 900;
+  src: url('../fonts/golos-text-latin.woff2') format('woff2');
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --page-bg: #fff;
+  --surface: #fff;
+  --surface-soft: #f5f5f7;
+  --ink: #111015;
+  --muted: #46464a;
+  --line: #dedee4;
+  --accent: #2347ee;
+  --highlight: var(--accent);
+  --accent-soft: #f0f2fe;
+  --on-accent: #fff;
+  --page-background: var(--page-bg);
+  --card-accent: var(--accent);
+  --ink-on-accent: var(--on-accent);
+  --header-height: 6.125rem;
+  --card-radius: clamp(1.5rem, 2.6vw, 2rem);
+  --control-radius: 0.875rem;
+  --motion-fast: 160ms;
+  --motion-state: 250ms;
+  --motion-entrance: 800ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-body);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page-bg: #10121c;
+  --surface: #191c29;
+  --surface-soft: #1b1f2d;
+  --ink: #f3f5ff;
+  --muted: #c3c6d2;
+  --line: #383f56;
+  --accent: #99adff;
+  --highlight: #3758de;
+  --accent-soft: #1b1e2e;
+  --on-accent: #12213d;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  scrollbar-color: var(--muted) var(--page-background);
+}
+
+html:has(.studio--loading) {
+  scroll-behavior: auto;
+}
+
+body {
+  min-width: 0;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--page-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.site-section-title {
+  margin: 0;
+  font-size: var(--section-title-size);
+  font-weight: 740;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+button {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+a[href]:focus-visible,
+button:enabled:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 5px;
+}
+
+.site-button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 620;
+  line-height: 1.2;
+  color: var(--button-ink);
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--button-background);
+  border: 0;
+  border-radius: var(--control-radius);
+  transition: background-color var(--motion-fast) ease;
+}
+
+.site-button svg {
+  flex-shrink: 0;
+}
+
+::selection {
+  color: var(--selection-text, var(--ink-on-accent));
+  background: var(--selection-background, var(--card-accent));
+}
+
+@media (hover: hover) {
+  .site-button:hover {
+    background: var(--button-hover);
+  }
+}
+
+@media (max-width: 75rem) {
+  :root {
+    --header-height: 5.875rem;
+  }
+}
+
+@media (max-width: 740px) {
+  .site-button {
+    min-height: 2.75rem;
+    padding-inline: 0.8rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  :root {
+    --header-height: 4.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-button {
+    gap: 0.3rem;
+    padding-inline: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-state: 0ms;
+    --motion-entrance: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
